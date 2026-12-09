@@ -1,0 +1,214 @@
+/* ini buat ngatur WARNA */
+:root {
+  --bg: #0d1116;       
+  --wkotak: #060e1a;   
+  --border: #31425a;   
+  --text: #e4e8ee;      
+  --text2: #9aa5b4;     
+  --emas: #c8a972;    
+  --radius: 14px;
+
+  --fade-bawah: linear-gradient(to bottom, #000 55%, transparent);
+  --fade-kanan: linear-gradient(to right, #000 55%, transparent);
+}
+
+/* ini BASIC nya*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-weight: 600;
+}
+
+/* Isi main dibatasi 900px dan di tengah, kecuali .bawah yang selebar layar */
+main > :not(.bawah) {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ini buat HEADER */
+header {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.sapaan, h1, .deskripsi {
+  padding-inline: 24px;
+}
+
+.sapaan {
+  color: var(--emas);
+  letter-spacing: 0.3em;
+  margin-bottom: 24px;
+}
+
+h1 {
+  position: relative;   /* tampil di atas area foto yang memudar */
+  margin-top: -50px;    /* naik ke area fade */
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.deskripsi {
+  margin: 8px 0 48px;
+  color: var(--emas);
+  font-style: italic;
+}
+
+/* ini buat FOTO (selebar layar + efek fade) */
+.foto-diri, .foto-kampus {
+  display: block;      
+  width: 100%;         /* selebar layar */
+  object-fit: cover;   /* foto dipotong rapi, tidak gepeng, biar fleksibel*/
+}
+
+.foto-diri {
+  height: 70vh;
+  -webkit-mask-image: var(--fade-bawah);
+  mask-image: var(--fade-bawah);
+}
+
+.foto-kampus {
+  aspect-ratio: 4 / 3;
+  -webkit-mask-image: var(--fade-kanan);
+  mask-image: var(--fade-kanan);
+}
+
+/* ini buat kontennya pake LAYOUT DUA KOLOM (grid) */
+.grid, .kolom-kanan {
+  display: grid;
+  gap: 24px;
+}
+
+.grid {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+/* ini buat KOTAK tulisan2 nya*/
+.kotak {
+  background: var(--wkotak);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.kotak h2, .bawah h2 {
+  font-size: 1.25rem;
+}
+
+.kotak h2 {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+dl div {
+  margin-bottom: 14px;
+}
+
+dt {
+  color: var(--text2);
+  font-size: 0.85rem;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+li::marker {
+  color: var(--emas);
+}
+
+.tahun {
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+/* ini buat HOBI (ordered list) dibuat 2 x 2 biar rapih */
+.hobi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  padding-left: 1.4rem;
+}
+
+/* ini buat LAYOUT BAGIAN BAWAH (foto kampus + cita2) */
+.bawah {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 0;
+  margin-top: 64px;
+  /* jarak kanan agar teks sejajar dengan kotak di atasnya */
+  padding-right: max(24px, calc((100% - 852px) / 2));
+}
+
+.bawah h2 {
+  margin-bottom: 8px;
+}
+
+.bawah h2, .bawah p {
+  padding-left: 24px;
+}
+
+.bawah p {
+  color: var(--text2);
+}
+
+/* ini buat FOOTER  */
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 900px;
+  margin: 64px auto 0;
+  padding: 24px;
+  color: var(--text2);
+  letter-spacing: 0.3em;
+}
+
+footer::before,
+footer::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ini buat settingan kalau dibuka di LAYAR SEMPIT (HP) */
+@media (max-width: 640px) {
+  .grid, .bawah {
+    grid-template-columns: 1fr;
+  }
+
+  /* foto penuh sampai tepi kanan, teks dikasih jarak kanan sendiri */
+  .bawah {
+    padding-right: 0;
+  }
+
+  .bawah h2, .bawah p {
+    padding-right: 24px;
+  }
+
+  /* foto kampus di atas teks, jadi memudar ke bawah */
+  .foto-kampus {
+    -webkit-mask-image: var(--fade-bawah);
+    mask-image: var(--fade-bawah);
+  }
+}
